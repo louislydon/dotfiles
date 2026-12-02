@@ -1,0 +1,46 @@
+[config]
+
+[templates.btop]
+input_path = '~/.config/matugen/templates/btop.theme'
+output_path = '~/.config/btop/themes/btop.theme'
+post_hook = 'pkill -USR2 btop || true'
+
+[templates.cursor]
+input_path = '~/.config/matugen/templates/cursor.toml'
+output_path = '~/.local/share/icons/cursor.toml'
+post_hook = 'cursor'
+
+[templates.firefox]
+input_path = "~/.config/matugen/templates/firefox.css"
+output_path = "~/.config/matugen/firefox.css"
+post_hook = '''
+src="$HOME/.config/matugen/firefox.css"
+[ -f "$src" ] || exit 0
+for profile in "$HOME/.config/mozilla/firefox/"*.default-release "$HOME/.mozilla/firefox/"*.default-release; do
+  [ -d "$profile" ] || continue
+  mkdir -p "$profile/chrome"
+  cp -f "$src" "$profile/chrome/colors.css"
+done
+rm -f "$src"
+'''
+
+[templates.helix]
+input_path = '~/.config/matugen/templates/helix.toml'
+output_path = '~/.config/helix/themes/helix.toml'
+
+[templates.kitty]
+input_path = '~/.config/matugen/templates/kitty.conf'
+output_path = '~/.config/kitty/themes/kitty.conf'
+
+[templates.pywalfox]
+input_path = '~/.config/matugen/templates/pywalfox.json'
+output_path = '~/.cache/wal/colors.json'
+post_hook = 'pywalfox update'
+
+[templates.starship]
+input_path = '~/.config/matugen/templates/starship.toml'
+output_path = '~/.config/starship.toml'
+
+[templates.yazi]
+input_path = '~/.config/matugen/templates/yazi.toml'
+output_path = '~/.config/yazi/theme.toml'

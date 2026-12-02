@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ $# -lt 1 ]]; then
+    echo "Usage: wp <path-to-image> [matugen-args...]"
+    exit 1
+fi
+
+WALLPAPER="$(realpath "$1")"
+shift
+
+if [[ ! -f "$WALLPAPER" ]]; then
+    echo "Error: File not found: $WALLPAPER"
+    exit 1
+fi
+
+HYPRPAPER_CONF="$HOME/.config/hypr/hyprpaper.conf"
+
+matugen image "$WALLPAPER" "$@"
+
+hyprctl hyprpaper wallpaper ",$WALLPAPER,cover"
+
+cat > "$HYPRPAPER_CONF" <<EOF
+ipc = true
+splash = false
+
+wallpaper {
+    monitor =
+    path = $WALLPAPER
+    fit_mode = cover
+}
+EOF
