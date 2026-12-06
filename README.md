@@ -22,6 +22,6 @@ A self-contained system snapshot and bootstrap script for provisioning a fresh A
 #### Installation
 
 ```bash
-git clone [https://github.com/louislydon/](https://github.com/louislydon/)<repo-name>.git
-cd <repo-name>
+git clone https://github.com/louislydon/dotfiles.git
+cd dotfiles
 ./install.sh
