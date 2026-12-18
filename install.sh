@@ -99,7 +99,7 @@ else
   done
 fi
 
-RCLONE_ENCRYPTED="$REPO_DIR/rclone.conf.gpg"
+RCLONE_ENCRYPTED="$REPO_DIR/.config/rclone/rclone.conf.gpg"
 RCLONE_CONFIG="$HOME/.config/rclone/rclone.conf"
 
 if [ -f "$RCLONE_ENCRYPTED" ]; then
