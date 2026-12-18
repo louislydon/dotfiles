@@ -8,8 +8,17 @@ hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
 
 hl.on("hyprland.start", function()
-  hl.exec_cmd("hyprpaper")
+    hl.exec_cmd([[rclone copy "$HOME/.local/share/Terraria" "icloud:Terraria"]])
+    hl.exec_cmd([[rclone mount "icloud:" "$HOME/Public" --vfs-cache-mode writes]])
+    hl.exec_cmd("hyprpaper")
 end)
+
+hl.on("window.close", function(win)
+    if win.class and win.class:lower():find("terraria", 1, true) then
+        hl.exec_cmd([[bash -lc 'sleep 3; rclone copy "$HOME/.local/share/Terraria" "icloud:Terraria"']])
+    end
+end)
+
 
 hl.config({
 
@@ -36,7 +45,8 @@ local mainMod = "SUPER"
 
 hl.bind(mainMod .. "+ T", hl.dsp.exec_cmd("kitty"))
 hl.bind(mainMod .. "+ F", hl.dsp.exec_cmd("firefox"))
-hl.bind(mainMod .. "+ G", hl.dsp.exec_cmd("terraria"))
+hl.bind(mainMod .. "+ R", hl.dsp.exec_cmd("flatpak run org.vinegarhq.Sober"))
+hl.bind(mainMod .. "+ G", hl.dsp.exec_cmd("~/.local/bin/terraria"))
 hl.bind(mainMod .. "+ S", hl.dsp.exec_cmd("hyprshot -m region --clipboard-only"))
 
 for i = 1, 10 do
