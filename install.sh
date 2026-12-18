@@ -28,6 +28,9 @@ PACMAN_PKGS=(
   rust
   git
   starship
+  rclone
+  gnupg
+  fuse3
 )
 
 sudo pacman -Syu --needed "${PACMAN_PKGS[@]}"
@@ -94,4 +97,50 @@ else
       cp -rf "$SRC_DIR/." "$chrome_dir/"
     fi
   done
+fi
+
+RCLONE_ENCRYPTED="$REPO_DIR/rclone.conf.gpg"
+RCLONE_CONFIG="$HOME/.config/rclone/rclone.conf"
+
+if [ -f "$RCLONE_ENCRYPTED" ]; then
+  mkdir -p "$HOME/.config/rclone"
+  TMP_GPG_DIR="$(mktemp -d)"
+
+  if gpg --output "$TMP_GPG_DIR/rclone.conf" --decrypt "$RCLONE_ENCRYPTED"; then
+    install -m 600 "$TMP_GPG_DIR/rclone.conf" "$RCLONE_CONFIG"
+    echo "Installed rclone config to $RCLONE_CONFIG"
+  else
+    rm -rf "$TMP_GPG_DIR"
+    echo "Could not decrypt rclone.conf.gpg; existing config was left untouched." >&2
+    exit 1
+  fi
+
+  rm -rf "$TMP_GPG_DIR"
+else
+  echo "No rclone.conf.gpg found in $REPO_DIR; skipping config decryption."
+fi
+
+# Disable the systemd service from the previous version, if it exists.
+if command -v systemctl >/dev/null 2>&1; then
+  systemctl --user disable --now rclone-icloud-mount.service >/dev/null 2>&1 || true
+fi
+
+if [ -f "$RCLONE_CONFIG" ]; then
+  mkdir -p "$HOME/Public"
+
+  if pgrep -u "$(id -u)" -f '[r]clone mount.*icloud:' >/dev/null; then
+    echo "An rclone iCloud mount is already running; leaving it alone."
+  elif mountpoint -q "$HOME/Public"; then
+    echo "$HOME/Public is already mounted; leaving it alone."
+  else
+    nohup rclone mount \
+      --config="$RCLONE_CONFIG" \
+      --vfs-cache-mode writes \
+      icloud: "$HOME/Public" \
+      >/dev/null 2>&1 </dev/null &
+
+    echo "Started rclone iCloud mount at $HOME/Public."
+  fi
+else
+  echo "No rclone config found; skipping the iCloud mount."
 fi
