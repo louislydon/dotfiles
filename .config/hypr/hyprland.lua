@@ -45,7 +45,7 @@ local mainMod = "SUPER"
 
 hl.bind(mainMod .. "+ T", hl.dsp.exec_cmd("kitty"))
 hl.bind(mainMod .. "+ F", hl.dsp.exec_cmd("firefox"))
-hl.bind(mainMod .. "+ R", hl.dsp.exec_cmd("flatpak run org.vinegarhq.Sober"))
+hl.bind(mainMod .. "+ R", hl.dsp.exec_cmd("mocktail"))
 hl.bind(mainMod .. "+ G", hl.dsp.exec_cmd("~/.local/bin/terraria"))
 hl.bind(mainMod .. "+ S", hl.dsp.exec_cmd("hyprshot -m region --clipboard-only"))
 
