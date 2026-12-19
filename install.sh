@@ -31,6 +31,10 @@ PACMAN_PKGS=(
   rclone
   gnupg
   fuse3
+  mesa
+  vulkan-intel
+  vulkan-icd-loader
+  libglvnd
 )
 
 sudo pacman -Syu --needed "${PACMAN_PKGS[@]}"
@@ -45,7 +49,7 @@ if ! command -v yay >/dev/null 2>&1; then
   rm -rf "$TMP_BUILD"
 fi
 
-yay -S --needed --noconfirm python-pywalfox maplemono-nf
+yay -S --needed --noconfirm python-pywalfox maplemono-nf mocktail
 
 mkdir -p "$HOME/.config" "$HOME/.local" "$HOME/Pictures"
 
